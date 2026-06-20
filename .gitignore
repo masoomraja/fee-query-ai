@@ -1,0 +1,46 @@
+# --- Build ---
+target/
+*.jar
+*.war
+*.log
+
+# --- IDE ---
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+bin/
+*.swp
+*.swo
+*~
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+*.DS_Store
+
+# --- AI / LM Studio ---
+lmstudio/
+models/
+*.gguf
+*.gguf.*
+*.safetensors
+*.bin
+model-cache/
+checkpoints/
+
+# --- Environment ---
+.env
+.env.local
+*.env
+
+# --- Maven Wrapper (keep only) ---
+!mvnw
+!mvnw.cmd
+!/.mvn
+
+# --- Temp ---
+temp/
+tmp/

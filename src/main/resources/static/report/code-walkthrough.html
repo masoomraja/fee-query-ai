@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Code Walkthrough - School Fee Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root,[data-bs-theme=dark]{--bs-body-bg:#0a1628;--bs-body-color:#c8d6e5;--bs-primary:#3b82f6;--bs-primary-rgb:59,130,246;--bs-secondary:#1e3a5f;--bs-dark:#0d2137;--bs-tertiary:#162d50}
+        body{background:var(--bs-body-bg);color:var(--bs-body-color);font-family:'Segoe UI',system-ui,sans-serif}
+        .sidebar{width:260px;position:fixed;top:0;left:0;height:100vh;background:var(--bs-dark);border-right:1px solid rgba(59,130,246,.15);padding:0;z-index:100;overflow-y:auto}
+        .sidebar .brand{padding:20px;border-bottom:1px solid rgba(59,130,246,.15)}
+        .sidebar .brand h5{color:#60a5fa;font-weight:700;margin:0}
+        .sidebar .nav-link{padding:12px 20px;color:#94a3b8;border-left:3px solid transparent;font-size:14px;display:flex;align-items:center;gap:10px}
+        .sidebar .nav-link:hover,.sidebar .nav-link.active{background:rgba(59,130,246,.1);color:#60a5fa;border-left-color:#3b82f6}
+        .sidebar .nav-link i{font-size:18px;width:22px;text-align:center}
+        .main-content{margin-left:260px;padding:30px 40px;min-height:100vh}
+        .section-card{background:var(--bs-dark);border:1px solid rgba(59,130,246,.12);border-radius:12px;padding:24px;margin-bottom:24px}
+        .section-card h3{color:#60a5fa;font-size:18px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+        .code-block{background:#0a1628;border:1px solid rgba(59,130,246,.1);border-radius:8px;padding:16px;font-family:'Cascadia Code','Fira Code',monospace;font-size:13px;line-height:1.7;overflow-x:auto;margin:12px 0;color:#e2e8f0}
+        .code-block .kw{color:#93c5fd}.code-block .str{color:#6ee7b7}.code-block .cm{color:#64748b;font-style:italic}.code-block .ty{color:#fbbf24}.code-block .fn{color:#60a5fa}
+        .file-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(59,130,246,.12);color:#93c5fd;padding:3px 10px;border-radius:6px;font-size:12px;font-family:monospace;margin-bottom:8px}
+        h2{color:#e2e8f0;font-weight:700;font-size:26px}
+        .lead{color:#94a3b8;font-size:16px}
+        .footer-note{text-align:center;padding:20px;color:#475569;font-size:13px;border-top:1px solid rgba(59,130,246,.1);margin-top:40px}
+        .class-card{background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.1);border-radius:10px;padding:16px;margin-bottom:12px}
+        .class-card h6{color:#93c5fd;font-weight:600;display:flex;align-items:center;gap:8px}
+        .class-card p{margin:4px 0;font-size:13px}
+        .class-card .tag{background:rgba(59,130,246,.15);padding:1px 8px;border-radius:4px;font-size:11px;color:#60a5fa}
+        @media(max-width:768px){.sidebar{width:100%;position:relative;height:auto}.main-content{margin-left:0;padding:20px}}
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="brand">
+            <h5><i class="bi bi-mortarboard-fill me-2"></i>Fee Bot</h5>
+            <small style="color:#64748b;font-size:12px;">Project Report</small>
+        </div>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="index.html"><i class="bi bi-diagram-3"></i>Architecture</a>
+            <a class="nav-link active" href="code-walkthrough.html"><i class="bi bi-code-slash"></i>Code Walkthrough</a>
+            <a class="nav-link" href="data-flow.html"><i class="bi bi-arrow-left-right"></i>Data Flow</a>
+            <a class="nav-link" href="api-endpoints.html"><i class="bi bi-plug"></i>API Endpoints</a>
+        </nav>
+        <div style="position:absolute;bottom:20px;left:20px;right:20px;padding-top:20px;border-top:1px solid rgba(59,130,246,.1);font-size:12px;color:#475569;text-align:center;">
+            <i class="bi bi-github me-1"></i> School Fee Chatbot v1.0
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2><i class="bi bi-code-slash me-2" style="color:#3b82f6;"></i>Code Walkthrough</h2>
+        <p class="lead">Detailed walkthrough of every class, its purpose, and key implementation details.</p>
+
+        <div class="section-card">
+            <h3><i class="bi bi-box"></i>Entity Layer (Models)</h3>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> Fee.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@Entity</span> Fee</h6>
+                <p><strong>Fields:</strong> id (Long), name (String), amount (double), category (String), description (String)</p>
+                <p><strong>Purpose:</strong> Represents a fee type (e.g., Tuition, Library). Category field enables grouping for analytics.</p>
+                <p><strong>DB Table:</strong> FEE | <strong>Auto-generated:</strong> ID via IDENTITY strategy</p>
+            </div>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> Student.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@Entity</span> Student</h6>
+                <p><strong>Fields:</strong> id, name, email, phone, grade, section, enrollmentDate (LocalDate), status (Active/Suspended)</p>
+                <p><strong>Purpose:</strong> Stores student demographic and enrollment information for the school management system.</p>
+            </div>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> Payment.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@Entity</span> Payment</h6>
+                <p><strong>Fields:</strong> id, studentId, studentName, feeId, feeName, amount, paymentDate (LocalDate), status (Completed/Pending), paymentMethod</p>
+                <p><strong>Purpose:</strong> Tracks individual fee payments. Links students to fees with payment status.</p>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3><i class="bi bi-database"></i>Repository Layer</h3>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> FeeRepository.java / StudentRepository.java / PaymentRepository.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@Repository</span> extends JpaRepository&lt;T, Long&gt;</h6>
+                <p>Standard Spring Data JPA repositories providing CRUD operations (findAll, save, findById, count, delete) without boilerplate code.</p>
+                <div class="code-block">
+<span class="kw">public interface</span> <span class="ty">FeeRepository</span> <span class="kw">extends</span> <span class="ty">JpaRepository</span>&lt;<span class="ty">Fee</span>, <span class="ty">Long</span>&gt; {}
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3><i class="bi bi-gear"></i>Service Layer</h3>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> AnalyticsService.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@Service</span> AnalyticsService</h6>
+                <p><strong>Dependencies:</strong> FeeRepository, StudentRepository, PaymentRepository</p>
+                <p><strong>Key Methods:</strong></p>
+                <ul style="font-size:13px;color:#94a3b8;">
+                    <li><code>getStats()</code> - Computes comprehensive statistics: fee totals by category, student counts by grade, payment totals, pending vs collected amounts, monthly trends</li>
+                    <li><code>getAllFees() / getAllStudents() / getAllPayments()</code> - Data retrieval helpers</li>
+                </ul>
+            </div>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> LmStudioService.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@Service</span> LmStudioService</h6>
+                <p><strong>Dependencies:</strong> AnalyticsService, RestTemplate (10s connect / 30s read timeout)</p>
+                <p><strong>Key Methods:</strong></p>
+                <ul style="font-size:13px;color:#94a3b8;">
+                    <li><code>chat(userMessage)</code> - Main entry: builds context, calls LM Studio API, returns reply + optional chart config</li>
+                    <li><code>buildContext()</code> - Injects live DB data (fees, students, payments) as system context for the LLM</li>
+                    <li><code>buildChartConfig()</code> - Detects chart intent from query keywords and returns Chart.js-compatible config</li>
+                    <li><code>fallbackReply()</code> - Answers common queries directly from DB when LM Studio is unavailable</li>
+                </ul>
+                <div class="code-block">
+<span class="cm">// Key logic: try LM Studio first, fallback to local DB answering</span>
+<span class="kw">try</span> {
+    <span class="kw">var</span> response = restTemplate.postForObject(apiUrl, request, <span class="ty">Map</span>.class);
+    result.put(<span class="str">"reply"</span>, extractReply(response));
+} <span class="kw">catch</span> (<span class="ty">Exception</span> e) {
+    log.warn(<span class="str">"LM Studio failed: {}"</span>, e.getMessage());
+    result.put(<span class="str">"reply"</span>, fallbackReply(userMessage, stats));
+}
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3><i class="bi bi-window-stack"></i>Controller Layer</h3>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> PageController.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@Controller</span> PageController</h6>
+                <p>Single route <code>GET /</code> — serves the Thymeleaf <code>chat.html</code> template as the main application page.</p>
+            </div>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> ChatController.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@RestController</span> @RequestMapping("/api") ChatController</h6>
+                <p><strong>Endpoints:</strong></p>
+                <ul style="font-size:13px;color:#94a3b8;">
+                    <li><code>GET /api/fees</code> — List all fee types</li>
+                    <li><code>GET /api/students</code> — List all students</li>
+                    <li><code>GET /api/payments</code> — List all payment records</li>
+                    <li><code>GET /api/stats</code> — Full analytics data (no LM Studio required)</li>
+                    <li><code>POST /api/chat</code> — Chat with AI (body: {"message": "..."})</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3><i class="bi bi-database-fill-add"></i>Data Seeder</h3>
+
+            <div class="file-badge"><i class="bi bi-file-earmark"></i> DataSeeder.java</div>
+            <div class="class-card">
+                <h6><span class="tag">@Component</span> <span class="tag">CommandLineRunner</span> DataSeeder</h6>
+                <p>Runs on application startup. Seeds the database with <strong>17 fee types</strong>, <strong>20 students</strong> across grades 7-12, and <strong>45 payment records</strong> with mixed statuses (Completed/Pending) and payment methods (Card, Cash, Bank Transfer).</p>
+                <p class="mb-0" style="font-size:13px;color:#64748b;">Checks <code>if (feeRepository.count() > 0) return;</code> to avoid duplicate seeding.</p>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3><i class="bi bi-filetype-html"></i>Frontend (chat.html)</h3>
+            <div class="class-card">
+                <h6>Thymeleaf Template + Vanilla JS</h6>
+                <p><strong>Key Components:</strong></p>
+                <ul style="font-size:13px;color:#94a3b8;">
+                    <li><strong>Dashboard Panel</strong> (left sidebar) — Shows fee stats, category breakdown bars, student counts, payment summaries</li>
+                    <li><strong>Chat Panel</strong> — Message history with markdown rendering (marked.js), typing indicator, input form</li>
+                    <li><strong>Chart Modal</strong> — Renders Chart.js charts (pie/bar) triggered by chat responses</li>
+                    <li><strong>Data Flow:</strong> Loads dashboard via <code>GET /api/stats</code>, sends messages via <code>POST /api/chat</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="bi bi-mortarboard-fill me-1"></i> School Fee Management Chatbot &mdash; Spring Boot 3.5.3 &mdash; Built with Java 21
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>mermaid.initialize({theme:'dark',themeVariables:{primaryColor:'#3b82f6',primaryTextColor:'#e2e8f0',lineColor:'#3b82f6',secondaryColor:'#162d50',tertiaryColor:'#0d2137'}});</script>
+</body>
+</html>

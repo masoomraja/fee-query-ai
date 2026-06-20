@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Flow - School Fee Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root,[data-bs-theme=dark]{--bs-body-bg:#0a1628;--bs-body-color:#c8d6e5;--bs-primary:#3b82f6;--bs-primary-rgb:59,130,246;--bs-secondary:#1e3a5f;--bs-dark:#0d2137;--bs-tertiary:#162d50}
+        body{background:var(--bs-body-bg);color:var(--bs-body-color);font-family:'Segoe UI',system-ui,sans-serif}
+        .sidebar{width:260px;position:fixed;top:0;left:0;height:100vh;background:var(--bs-dark);border-right:1px solid rgba(59,130,246,.15);padding:0;z-index:100;overflow-y:auto}
+        .sidebar .brand{padding:20px;border-bottom:1px solid rgba(59,130,246,.15)}
+        .sidebar .brand h5{color:#60a5fa;font-weight:700;margin:0}
+        .sidebar .nav-link{padding:12px 20px;color:#94a3b8;border-left:3px solid transparent;font-size:14px;display:flex;align-items:center;gap:10px}
+        .sidebar .nav-link:hover,.sidebar .nav-link.active{background:rgba(59,130,246,.1);color:#60a5fa;border-left-color:#3b82f6}
+        .sidebar .nav-link i{font-size:18px;width:22px;text-align:center}
+        .main-content{margin-left:260px;padding:30px 40px;min-height:100vh}
+        .section-card{background:var(--bs-dark);border:1px solid rgba(59,130,246,.12);border-radius:12px;padding:24px;margin-bottom:24px}
+        .section-card h3{color:#60a5fa;font-size:18px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+        .mermaid-box{background:#0d2137;border-radius:10px;padding:20px;margin:16px 0;overflow-x:auto;text-align:center}
+        .step-card{display:flex;gap:16px;padding:16px;background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.1);border-radius:10px;margin-bottom:12px;align-items:start}
+        .step-num{width:32px;height:32px;border-radius:50%;background:#3b82f6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+        .step-content h6{color:#93c5fd;font-weight:600;margin-bottom:4px;font-size:14px}
+        .step-content p{font-size:13px;color:#94a3b8;margin:0}
+        h2{color:#e2e8f0;font-weight:700;font-size:26px}
+        .lead{color:#94a3b8;font-size:16px}
+        .footer-note{text-align:center;padding:20px;color:#475569;font-size:13px;border-top:1px solid rgba(59,130,246,.1);margin-top:40px}
+        .flow-card{background:rgba(59,130,246,.03);border:1px solid rgba(59,130,246,.08);border-radius:12px;padding:20px;margin-bottom:20px}
+        @media(max-width:768px){.sidebar{width:100%;position:relative;height:auto}.main-content{margin-left:0;padding:20px}}
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="brand">
+            <h5><i class="bi bi-mortarboard-fill me-2"></i>Fee Bot</h5>
+            <small style="color:#64748b;font-size:12px;">Project Report</small>
+        </div>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="index.html"><i class="bi bi-diagram-3"></i>Architecture</a>
+            <a class="nav-link" href="code-walkthrough.html"><i class="bi bi-code-slash"></i>Code Walkthrough</a>
+            <a class="nav-link active" href="data-flow.html"><i class="bi bi-arrow-left-right"></i>Data Flow</a>
+            <a class="nav-link" href="api-endpoints.html"><i class="bi bi-plug"></i>API Endpoints</a>
+        </nav>
+        <div style="position:absolute;bottom:20px;left:20px;right:20px;padding-top:20px;border-top:1px solid rgba(59,130,246,.1);font-size:12px;color:#475569;text-align:center;">
+            <i class="bi bi-github me-1"></i> School Fee Chatbot v1.0
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2><i class="bi bi-arrow-left-right me-2" style="color:#3b82f6;"></i>Step-by-Step Data Flow</h2>
+        <p class="lead">How data moves through the system — from user input to AI response and dashboard rendering.</p>
+
+        <div class="section-card">
+            <h3><i class="bi bi-chat-dots"></i>Chat Message Flow</h3>
+            <div class="mermaid-box">
+                <div class="mermaid">
+                    sequenceDiagram
+                        participant User as User (Browser)
+                        participant UI as Chat UI (chat.html)
+                        participant Ctrl as ChatController
+                        participant Svc as LmStudioService
+                        participant AI as LM Studio (LLM)
+                        participant DB as Database (H2)
+
+                        User->>UI: Types message & clicks Send
+                        UI->>UI: Renders user message bubble
+                        UI->>Ctrl: POST /api/chat {message}
+                        Ctrl->>Svc: chat(message)
+                        Svc->>DB: Fetch fees, students, payments
+                        DB-->>Svc: Return data sets
+                        Svc->>Svc: Build context with DB data
+                        Svc->>AI: POST /v1/chat/completions
+                        Note over Svc,AI: System prompt + DB context + user message
+                        AI-->>Svc: LLM response (text)
+                        Svc->>Svc: Detect chart intent from query
+                        Svc-->>Ctrl: {reply, chart, stats}
+                        Ctrl-->>UI: JSON response
+                        UI->>UI: Render bot reply (markdown)
+                        UI->>UI: If chart config exists, open Chart.js modal
+                        UI->>UI: Update dashboard panel with stats
+                </div>
+            </div>
+
+            <h5 style="color:#93c5fd;font-weight:600;margin:20px 0 12px;">Step Details</h5>
+
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h6>User Input</h6>
+                    <p>User types a message in the chat input and submits via the form. The JavaScript captures the message, renders a user bubble, and sends a POST request to <code>/api/chat</code> with <code>{"message": "..."}</code>.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h6>Controller Dispatch</h6>
+                    <p><code>ChatController.chat()</code> receives the request, extracts the message, and delegates to <code>LmStudioService.chat()</code>.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h6>Database Context Building</h6>
+                    <p><code>LmStudioService</code> calls <code>AnalyticsService.getStats()</code> which queries all fees, students, and payments. The data is formatted into a system prompt context so the LLM has real data to answer from.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h6>LM Studio API Call</h6>
+                    <p>A POST request is sent to LM Studio's OpenAI-compatible endpoint (<code>http://localhost:1234/v1/chat/completions</code>) with the system prompt, DB context, and user message. Timeout: 30s.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h6>AI Response + Chart Detection</h6>
+                    <p>The LLM response is extracted. Then <code>buildChartConfig()</code> checks the user's query for chart keywords ("pie", "bar", "chart", etc.) and returns a Chart.js-compatible configuration object.</p>
+                </div>
+            </div>
+
+            <div class="step-card">
+                <div class="step-num">6</div>
+                <div class="step-content">
+                    <h6>Frontend Rendering</h6>
+                    <p>The response <code>{reply, chart, stats}</code> is received. The bot bubble renders the markdown reply via marked.js. If chart config exists, a modal opens with a Chart.js chart. Dashboard stats update automatically.</p>
+                </div>
+            </div>
+
+            <div class="step-card" style="border-color:rgba(239,68,68,.2);background:rgba(239,68,68,.05);">
+                <div class="step-num" style="background:#ef4444;">F</div>
+                <div class="step-content">
+                    <h6>Fallback (No LM Studio)</h6>
+                    <p>If the LM Studio call fails (timeout, connection refused), <code>fallbackReply()</code> analyzes the query keywords and answers directly from the database — supporting pending fees, student lists, fee summaries, and more.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3><i class="bi bi-bar-chart"></i>Dashboard Data Flow</h3>
+            <div class="mermaid-box">
+                <div class="mermaid">
+                    sequenceDiagram
+                        participant Page as Page Load
+                        participant UI as Dashboard Panel
+                        participant API as GET /api/stats
+                        participant Svc as AnalyticsService
+                        participant DB as Database
+
+                        Page->>UI: loadDashboard()
+                        UI->>API: fetch GET /api/stats
+                        API->>Svc: getStats()
+                        Svc->>DB: feeRepository.findAll()
+                        Svc->>DB: studentRepository.findAll()
+                        Svc->>DB: paymentRepository.findAll()
+                        DB-->>Svc: Raw data
+                        Svc->>Svc: Compute aggregations
+                        Note over Svc: Totals, averages,<br/>category breakdowns,<br/>grade counts, month trends
+                        Svc-->>API: Map&lt;String, Object&gt; stats
+                        API-->>UI: JSON stats object
+                        UI->>UI: renderDashboard(stats)
+                        Note over UI: Stat cards, category bars,<br/>student counts, payment summaries
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="flow-card">
+                    <h6 style="color:#60a5fa;font-weight:600;display:flex;align-items:center;gap:8px;"><i class="bi bi-check-circle" style="color:#10b981;"></i>Successful Path</h6>
+                    <p style="font-size:13px;color:#94a3b8;">User asks a question → Context built from DB → LM Studio processes with full data → Natural language response returned → Optional chart rendered in modal → Dashboard updated.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="flow-card" style="border-color:rgba(239,68,68,.2);">
+                    <h6 style="color:#60a5fa;font-weight:600;display:flex;align-items:center;gap:8px;"><i class="bi bi-exclamation-triangle" style="color:#f59e0b;"></i>Fallback Path</h6>
+                    <p style="font-size:13px;color:#94a3b8;">LM Studio unreachable → Catch block triggers → Keywords detected → Database queried directly → Structured text response generated → Same dashboard update.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="bi bi-mortarboard-fill me-1"></i> School Fee Management Chatbot &mdash; Spring Boot 3.5.3 &mdash; Built with Java 21
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>mermaid.initialize({theme:'dark',themeVariables:{primaryColor:'#3b82f6',primaryTextColor:'#e2e8f0',lineColor:'#3b82f6',secondaryColor:'#162d50',tertiaryColor:'#0d2137'},sequence:{showSequenceNumbers:false,actorFontSize:13}});</script>
+</body>
+</html>

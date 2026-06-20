@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>API Endpoints - School Fee Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root,[data-bs-theme=dark]{--bs-body-bg:#0a1628;--bs-body-color:#c8d6e5;--bs-primary:#3b82f6;--bs-primary-rgb:59,130,246;--bs-secondary:#1e3a5f;--bs-dark:#0d2137;--bs-tertiary:#162d50}
+        body{background:var(--bs-body-bg);color:var(--bs-body-color);font-family:'Segoe UI',system-ui,sans-serif}
+        .sidebar{width:260px;position:fixed;top:0;left:0;height:100vh;background:var(--bs-dark);border-right:1px solid rgba(59,130,246,.15);padding:0;z-index:100;overflow-y:auto}
+        .sidebar .brand{padding:20px;border-bottom:1px solid rgba(59,130,246,.15)}
+        .sidebar .brand h5{color:#60a5fa;font-weight:700;margin:0}
+        .sidebar .nav-link{padding:12px 20px;color:#94a3b8;border-left:3px solid transparent;font-size:14px;display:flex;align-items:center;gap:10px}
+        .sidebar .nav-link:hover,.sidebar .nav-link.active{background:rgba(59,130,246,.1);color:#60a5fa;border-left-color:#3b82f6}
+        .sidebar .nav-link i{font-size:18px;width:22px;text-align:center}
+        .main-content{margin-left:260px;padding:30px 40px;min-height:100vh}
+        .section-card{background:var(--bs-dark);border:1px solid rgba(59,130,246,.12);border-radius:12px;padding:24px;margin-bottom:24px}
+        .section-card h3{color:#60a5fa;font-size:18px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+        .endpoint-card{background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.1);border-radius:10px;padding:16px;margin-bottom:16px;transition:border-color .2s}
+        .endpoint-card:hover{border-color:rgba(59,130,246,.3)}
+        .method-badge{display:inline-block;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:700;font-family:monospace;letter-spacing:.5px}
+        .method-badge.get{background:rgba(59,130,246,.2);color:#60a5fa}
+        .method-badge.post{background:rgba(16,185,129,.2);color:#34d399}
+        .endpoint-url{font-family:monospace;font-size:13px;color:#e2e8f0;margin-left:8px}
+        .endpoint-desc{font-size:13px;color:#94a3b8;margin:8px 0 0 0}
+        .param-table{width:100%;font-size:13px;margin:10px 0;border-collapse:collapse}
+        .param-table th{color:#64748b;text-transform:uppercase;font-size:11px;letter-spacing:.5px;padding:6px 10px;border-bottom:1px solid rgba(59,130,246,.1);text-align:left}
+        .param-table td{padding:6px 10px;border-bottom:1px solid rgba(59,130,246,.06);color:#94a3b8}
+        .param-table td:first-child{font-family:monospace;color:#93c5fd}
+        h2{color:#e2e8f0;font-weight:700;font-size:26px}
+        .lead{color:#94a3b8;font-size:16px}
+        .footer-note{text-align:center;padding:20px;color:#475569;font-size:13px;border-top:1px solid rgba(59,130,246,.1);margin-top:40px}
+        .resp-sample{background:#0a1628;border:1px solid rgba(59,130,246,.1);border-radius:8px;padding:12px;font-family:monospace;font-size:12px;line-height:1.6;margin:8px 0;overflow-x:auto;color:#e2e8f0}
+        .resp-sample .key{color:#60a5fa}.resp-sample .str{color:#6ee7b7}.resp-sample .num{color:#fbbf24}
+        @media(max-width:768px){.sidebar{width:100%;position:relative;height:auto}.main-content{margin-left:0;padding:20px}}
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="brand">
+            <h5><i class="bi bi-mortarboard-fill me-2"></i>Fee Bot</h5>
+            <small style="color:#64748b;font-size:12px;">Project Report</small>
+        </div>
+        <nav class="nav flex-column">
+            <a class="nav-link" href="index.html"><i class="bi bi-diagram-3"></i>Architecture</a>
+            <a class="nav-link" href="code-walkthrough.html"><i class="bi bi-code-slash"></i>Code Walkthrough</a>
+            <a class="nav-link" href="data-flow.html"><i class="bi bi-arrow-left-right"></i>Data Flow</a>
+            <a class="nav-link active" href="api-endpoints.html"><i class="bi bi-plug"></i>API Endpoints</a>
+        </nav>
+        <div style="position:absolute;bottom:20px;left:20px;right:20px;padding-top:20px;border-top:1px solid rgba(59,130,246,.1);font-size:12px;color:#475569;text-align:center;">
+            <i class="bi bi-github me-1"></i> School Fee Chatbot v1.0
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2><i class="bi bi-plug me-2" style="color:#3b82f6;"></i>API Endpoints</h2>
+        <p class="lead">Complete API reference for the School Fee Management Chatbot. All endpoints are under <code style="color:#60a5fa;">http://localhost:8080</code>.</p>
+
+        <div class="endpoint-card">
+            <div>
+                <span class="method-badge get">GET</span>
+                <span class="endpoint-url">/</span>
+            </div>
+            <p class="endpoint-desc">Serves the main chat application page (Thymeleaf template).</p>
+            <table class="param-table">
+                <tr><th colspan="3">Response</th></tr>
+                <tr><td colspan="3">HTML page with chat interface, dashboard panel, and Chart.js integration</td></tr>
+            </table>
+        </div>
+
+        <div class="endpoint-card">
+            <div>
+                <span class="method-badge get">GET</span>
+                <span class="endpoint-url">/api/fees</span>
+            </div>
+            <p class="endpoint-desc">Returns all fee types configured in the system.</p>
+            <table class="param-table">
+                <tr><th>Param</th><th>Type</th><th>Description</th></tr>
+                <tr><td colspan="3" style="color:#64748b;font-style:italic;">No parameters required</td></tr>
+                <tr><th colspan="3">Response (JSON Array)</th></tr>
+            </table>
+            <div class="resp-sample">
+<span class="key">[</span>
+  <span class="key">{</span> <span class="str">"id"</span>: 1, <span class="str">"name"</span>: <span class="str">"Tuition Fee"</span>, <span class="str">"amount"</span>: <span class="num">5000.0</span>, <span class="str">"category"</span>: <span class="str">"Academic"</span>, <span class="str">"description"</span>: <span class="str">"Semester tuition fee..."</span> <span class="key">}</span>,
+  <span class="key">{</span> ... <span class="key">}</span>
+<span class="key">]</span>
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div>
+                <span class="method-badge post">POST</span>
+                <span class="endpoint-url">/api/fees</span>
+            </div>
+            <p class="endpoint-desc">Create a new fee type.</p>
+            <table class="param-table">
+                <tr><th>Body</th><th>Type</th><th>Description</th></tr>
+                <tr><td>name</td><td>string</td><td>Fee name (required)</td></tr>
+                <tr><td>amount</td><td>number</td><td>Fee amount (required)</td></tr>
+                <tr><td>category</td><td>string</td><td>Fee category (required)</td></tr>
+                <tr><td>description</td><td>string</td><td>Optional description</td></tr>
+            </table>
+            <div class="resp-sample">
+<span class="cm">// Request body</span>
+<span class="key">{</span> <span class="str">"name"</span>: <span class="str">"New Fee"</span>, <span class="str">"amount"</span>: <span class="num">500</span>, <span class="str">"category"</span>: <span class="str">"Academic"</span> <span class="key">}</span>
+<span class="cm">// Returns created Fee object</span>
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div>
+                <span class="method-badge get">GET</span>
+                <span class="endpoint-url">/api/students</span>
+            </div>
+            <p class="endpoint-desc">Returns all students with their enrollment details.</p>
+            <div class="resp-sample">
+<span class="key">[</span>
+  <span class="key">{</span> <span class="str">"id"</span>: 1, <span class="str">"name"</span>: <span class="str">"Alice Johnson"</span>, <span class="str">"grade"</span>: <span class="str">"10"</span>, <span class="str">"section"</span>: <span class="str">"A"</span>, <span class="str">"status"</span>: <span class="str">"Active"</span> <span class="key">}</span>,
+  ...
+<span class="key">]</span>
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div>
+                <span class="method-badge get">GET</span>
+                <span class="endpoint-url">/api/payments</span>
+            </div>
+            <p class="endpoint-desc">Returns all payment records with student, fee, and status information.</p>
+            <div class="resp-sample">
+<span class="key">[</span>
+  <span class="key">{</span> <span class="str">"id"</span>: 1, <span class="str">"studentName"</span>: <span class="str">"Alice Johnson"</span>, <span class="str">"feeName"</span>: <span class="str">"Tuition Fee"</span>, <span class="str">"amount"</span>: <span class="num">5000</span>, <span class="str">"status"</span>: <span class="str">"Completed"</span> <span class="key">}</span>,
+  ...
+<span class="key">]</span>
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div>
+                <span class="method-badge get">GET</span>
+                <span class="endpoint-url">/api/stats</span>
+            </div>
+            <p class="endpoint-desc">Returns comprehensive analytics data: fee stats, student counts, payment summaries, category breakdowns, and monthly trends. <strong style="color:#34d399;">No LM Studio required.</strong></p>
+            <table class="param-table">
+                <tr><th>Key</th><th>Type</th><th>Description</th></tr>
+                <tr><td>feeCount</td><td>number</td><td>Number of fee types</td></tr>
+                <tr><td>feeTotal</td><td>number</td><td>Total fee amount ($)</td></tr>
+                <tr><td>studentCount</td><td>number</td><td>Total students</td></tr>
+                <tr><td>activeStudents</td><td>number</td><td>Active students count</td></tr>
+                <tr><td>totalCollected</td><td>number</td><td>Sum of completed payments</td></tr>
+                <tr><td>totalPending</td><td>number</td><td>Sum of pending payments</td></tr>
+                <tr><td>completedPayments</td><td>number</td><td>Count of completed payments</td></tr>
+                <tr><td>feeByCategory</td><td>object</td><td>Fee totals grouped by category</td></tr>
+                <tr><td>studentsByGrade</td><td>object</td><td>Student counts by grade</td></tr>
+                <tr><td>paymentByMonth</td><td>object</td><td>Payment totals by month</td></tr>
+                <tr><td>fees/students/payments</td><td>array</td><td>Full entity lists</td></tr>
+            </table>
+        </div>
+
+        <div class="endpoint-card" style="border-color:rgba(16,185,129,.2);">
+            <div>
+                <span class="method-badge post">POST</span>
+                <span class="endpoint-url">/api/chat</span>
+                <span style="display:inline-block;margin-left:12px;font-size:12px;color:#34d399;"><i class="bi bi-robot"></i> Main AI endpoint</span>
+            </div>
+            <p class="endpoint-desc">Send a message to the AI chatbot. Returns natural language response, optional chart config, and dashboard stats.</p>
+            <table class="param-table">
+                <tr><th>Body</th><th>Type</th><th>Description</th></tr>
+                <tr><td>message</td><td>string</td><td>User's question or command (required)</td></tr>
+                <tr><th colspan="3">Response</th></tr>
+                <tr><td>reply</td><td>string</td><td>AI-generated text response (markdown)</td></tr>
+                <tr><td>chart</td><td>object|null</td><td>Chart.js config: {type, title, labels[], values[]}</td></tr>
+                <tr><td>stats</td><td>object</td><td>Same as GET /api/stats</td></tr>
+            </table>
+            <div class="resp-sample">
+<span class="cm">// Request</span>
+POST /api/chat
+<span class="key">{</span> <span class="str">"message"</span>: <span class="str">"show pending fees"</span> <span class="key">}</span>
+
+<span class="cm">// Response</span>
+<span class="key">{</span>
+  <span class="str">"reply"</span>: <span class="str">"**Pending Fees (3):**\n| Student | Fee | Amount |\n| ... |"</span>,
+  <span class="str">"chart"</span>: null,
+  <span class="str">"stats"</span>: <span class="key">{</span> ... <span class="key">}</span>
+<span class="key">}</span>
+            </div>
+        </div>
+
+        <div class="endpoint-card">
+            <div>
+                <span class="method-badge get">GET</span>
+                <span class="endpoint-url">/api/chat?message=hello</span>
+            </div>
+            <p class="endpoint-desc">Returns usage instructions. The actual chat functionality requires POST.</p>
+        </div>
+
+        <div class="endpoint-card" style="border-color:rgba(99,102,241,.2);">
+            <div>
+                <span class="method-badge" style="background:rgba(99,102,241,.2);color:#818cf8;">H2</span>
+                <span class="endpoint-url">/h2-console</span>
+            </div>
+            <p class="endpoint-desc">H2 Database web console for direct SQL queries.</p>
+            <table class="param-table">
+                <tr><th>Setting</th><th>Value</th></tr>
+                <tr><td>JDBC URL</td><td>jdbc:h2:mem:fee_db</td></tr>
+                <tr><td>User</td><td>sa</td></tr>
+                <tr><td>Password</td><td>(blank)</td></tr>
+            </table>
+        </div>
+
+        <div class="footer-note">
+            <i class="bi bi-mortarboard-fill me-1"></i> School Fee Management Chatbot &mdash; Spring Boot 3.5.3 &mdash; Built with Java 21
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

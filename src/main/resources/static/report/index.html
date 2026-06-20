@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Architecture & Tech Stack - School Fee Chatbot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root,[data-bs-theme=dark]{--bs-body-bg:#0a1628;--bs-body-color:#c8d6e5;--bs-primary:#3b82f6;--bs-primary-rgb:59,130,246;--bs-secondary:#1e3a5f;--bs-dark:#0d2137;--bs-tertiary:#162d50}
+        body{background:var(--bs-body-bg);color:var(--bs-body-color);font-family:'Segoe UI',system-ui,sans-serif}
+        .sidebar{width:260px;position:fixed;top:0;left:0;height:100vh;background:var(--bs-dark);border-right:1px solid rgba(59,130,246,.15);padding:0;z-index:100;overflow-y:auto}
+        .sidebar .brand{padding:20px;border-bottom:1px solid rgba(59,130,246,.15)}
+        .sidebar .brand h5{color:#60a5fa;font-weight:700;margin:0}
+        .sidebar .nav-link{padding:12px 20px;color:#94a3b8;border-left:3px solid transparent;font-size:14px;display:flex;align-items:center;gap:10px}
+        .sidebar .nav-link:hover,.sidebar .nav-link.active{background:rgba(59,130,246,.1);color:#60a5fa;border-left-color:#3b82f6}
+        .sidebar .nav-link i{font-size:18px;width:22px;text-align:center}
+        .main-content{margin-left:260px;padding:30px 40px;min-height:100vh}
+        .section-card{background:var(--bs-dark);border:1px solid rgba(59,130,246,.12);border-radius:12px;padding:24px;margin-bottom:24px}
+        .section-card h3{color:#60a5fa;font-size:18px;font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+        .tech-badge{background:rgba(59,130,246,.12);color:#93c5fd;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:500;display:inline-block;margin:3px}
+        .stat-circle{width:60px;height:60px;border-radius:50%;background:rgba(59,130,246,.15);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+        .stat-circle i{font-size:24px;color:#60a5fa}
+        .layer-card{background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.1);border-radius:10px;padding:16px;margin-bottom:12px;text-align:center}
+        .layer-card h6{color:#93c5fd;font-weight:600}
+        .layer-card p{font-size:13px;color:#94a3b8;margin:0}
+        .mermaid-box{background:#0d2137;border-radius:10px;padding:20px;margin:16px 0;overflow-x:auto;text-align:center}
+        h2{color:#e2e8f0;font-weight:700;font-size:26px}
+        .lead{color:#94a3b8;font-size:16px}
+        .footer-note{text-align:center;padding:20px;color:#475569;font-size:13px;border-top:1px solid rgba(59,130,246,.1);margin-top:40px}
+        @media(max-width:768px){.sidebar{width:100%;position:relative;height:auto}.main-content{margin-left:0;padding:20px}}
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="brand">
+            <h5><i class="bi bi-mortarboard-fill me-2"></i>Fee Bot</h5>
+            <small style="color:#64748b;font-size:12px;">Project Report</small>
+        </div>
+        <nav class="nav flex-column">
+            <a class="nav-link active" href="index.html"><i class="bi bi-diagram-3"></i>Architecture</a>
+            <a class="nav-link" href="code-walkthrough.html"><i class="bi bi-code-slash"></i>Code Walkthrough</a>
+            <a class="nav-link" href="data-flow.html"><i class="bi bi-arrow-left-right"></i>Data Flow</a>
+            <a class="nav-link" href="api-endpoints.html"><i class="bi bi-plug"></i>API Endpoints</a>
+        </nav>
+        <div style="position:absolute;bottom:20px;left:20px;right:20px;padding-top:20px;border-top:1px solid rgba(59,130,246,.1);font-size:12px;color:#475569;text-align:center;">
+            <i class="bi bi-github me-1"></i> School Fee Chatbot v1.0
+        </div>
+    </div>
+
+    <div class="main-content">
+        <h2><i class="bi bi-diagram-3 me-2" style="color:#3b82f6;"></i>Architecture & Technology Stack</h2>
+        <p class="lead">Complete overview of the School Fee Management Chatbot system — a Spring Boot + AI-powered web application.</p>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="section-card text-center">
+                    <div class="stat-circle"><i class="bi bi-stack"></i></div>
+                    <h6 style="color:#e2e8f0;font-weight:600;">17 Fee Types</h6>
+                    <small style="color:#64748b;">Configurable fee categories</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="section-card text-center">
+                    <div class="stat-circle"><i class="bi bi-people"></i></div>
+                    <h6 style="color:#e2e8f0;font-weight:600;">20 Students</h6>
+                    <small style="color:#64748b;">With enrollment data</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="section-card text-center">
+                    <div class="stat-circle"><i class="bi bi-cash-coin"></i></div>
+                    <h6 style="color:#e2e8f0;font-weight:600;">45 Payments</h6>
+                    <small style="color:#64748b;">Tracked transactions</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="section-card text-center">
+                    <div class="stat-circle"><i class="bi bi-robot"></i></div>
+                    <h6 style="color:#e2e8f0;font-weight:600;">AI-Powered</h6>
+                    <small style="color:#64748b;">LM Studio integration</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3><i class="bi bi-layers"></i>System Architecture</h3>
+            <div class="mermaid-box">
+                <div class="mermaid">
+                    flowchart TB
+                        subgraph Frontend["Frontend (Browser)"]
+                            UI["Chat UI<br/>HTML + Bootstrap 5"]
+                            Chart["Chart.js<br/>Visualizations"]
+                            Dash["Dashboard Panel<br/>Real-time Stats"]
+                        end
+
+                        subgraph Backend["Spring Boot Server (Port 8080)"]
+                            Ctrl["Controllers<br/>PageController<br/>ChatController"]
+                            Svc["Services<br/>LmStudioService<br/>AnalyticsService"]
+                            JPA["JPA Repositories<br/>FeeRepository<br/>StudentRepository<br/>PaymentRepository"]
+                            DB[("H2 In-Memory DB<br/>(MySQL ready)")]
+                        end
+
+                        subgraph AI["AI Layer"]
+                            LMS["LM Studio<br/>Local LLM API<br/>(Port 1234)"]
+                        end
+
+                        UI -->|POST /api/chat| Ctrl
+                        Ctrl --> Svc
+                        Svc -->|OpenAI Compatible| LMS
+                        Svc --> JPA
+                        JPA --> DB
+                        Ctrl -->|GET /api/stats| Svc
+                        Chart -->|GET /api/stats| Ctrl
+                        Dash -->|GET /api/stats| Ctrl
+
+                        style Frontend fill:#0d2137,stroke:#3b82f6,color:#e2e8f0
+                        style Backend fill:#0a1628,stroke:#3b82f6,color:#e2e8f0
+                        style AI fill:#0d2137,stroke:#3b82f6,color:#e2e8f0
+                        style UI fill:#162d50,stroke:#3b82f6
+                        style Ctrl fill:#162d50,stroke:#3b82f6
+                        style Svc fill:#162d50,stroke:#3b82f6
+                        style JPA fill:#162d50,stroke:#3b82f6
+                        style DB fill:#162d50,stroke:#3b82f6
+                        style LMS fill:#162d50,stroke:#3b82f6
+                        style Chart fill:#162d50,stroke:#3b82f6
+                        style Dash fill:#162d50,stroke:#3b82f6
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="section-card">
+                    <h3><i class="bi bi-boxes"></i>Technology Stack</h3>
+                    <div style="margin-bottom:16px;">
+                        <h6 style="color:#93c5fd;font-size:14px;font-weight:600;margin-bottom:8px;">Backend</h6>
+                        <span class="tech-badge"><i class="bi bi-spring me-1"></i>Spring Boot 3.5.3</span>
+                        <span class="tech-badge"><i class="bi bi-database me-1"></i>Spring Data JPA</span>
+                        <span class="tech-badge"><i class="bi bi-cpu me-1"></i>H2 Database</span>
+                        <span class="tech-badge"><i class="bi bi-mysql me-1"></i>MySQL Connector</span>
+                        <span class="tech-badge"><i class="bi bi-file-earmark me-1"></i>Thymeleaf</span>
+                        <span class="tech-badge"><i class="bi bi-box me-1"></i>Maven 3.9.16</span>
+                        <span class="tech-badge"><i class="bi bi-java me-1"></i>Java 21</span>
+                    </div>
+                    <div style="margin-bottom:16px;">
+                        <h6 style="color:#93c5fd;font-size:14px;font-weight:600;margin-bottom:8px;">Frontend</h6>
+                        <span class="tech-badge">Bootstrap 5.3.3</span>
+                        <span class="tech-badge">Chart.js 4.4.7</span>
+                        <span class="tech-badge">Marked.js 15</span>
+                        <span class="tech-badge">Bootstrap Icons</span>
+                        <span class="tech-badge">Mermaid.js 10</span>
+                    </div>
+                    <div style="margin-bottom:16px;">
+                        <h6 style="color:#93c5fd;font-size:14px;font-weight:600;margin-bottom:8px;">AI Integration</h6>
+                        <span class="tech-badge">LM Studio</span>
+                        <span class="tech-badge">OpenAI-Compatible API</span>
+                        <span class="tech-badge">Local LLM</span>
+                    </div>
+                    <div>
+                        <h6 style="color:#93c5fd;font-size:14px;font-weight:600;margin-bottom:8px;">Tools</h6>
+                        <span class="tech-badge">IntelliJ IDEA</span>
+                        <span class="tech-badge">Maven Wrapper</span>
+                        <span class="tech-badge">H2 Console</span>
+                        <span class="tech-badge">Git</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="section-card">
+                    <h3><i class="bi bi-diagram-2"></i>Layer Architecture</h3>
+                    <div class="layer-card">
+                        <h6><i class="bi bi-window-stack"></i> Presentation Layer</h6>
+                        <p>Thymeleaf templates (chat.html) + Controllers (PageController, ChatController)</p>
+                    </div>
+                    <div class="layer-card" style="border-color:rgba(59,130,246,.2);">
+                        <h6><i class="bi bi-gear"></i> Service Layer</h6>
+                        <p>LmStudioService (AI chat), AnalyticsService (DB stats & chart config)</p>
+                    </div>
+                    <div class="layer-card" style="border-color:rgba(59,130,246,.25);">
+                        <h6><i class="bi bi-database"></i> Data Layer</h6>
+                        <p>JPA Repositories (Fee, Student, Payment) + H2/MySQL Database</p>
+                    </div>
+                    <div class="layer-card" style="border-color:rgba(59,130,246,.3);">
+                        <h6><i class="bi bi-robot"></i> AI Integration Layer</h6>
+                        <p>LM Studio (local LLM) via OpenAI-compatible REST API</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="bi bi-mortarboard-fill me-1"></i> School Fee Management Chatbot &mdash; Spring Boot 3.5.3 &mdash; Built with Java 21
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>mermaid.initialize({theme:'dark',themeVariables:{primaryColor:'#3b82f6',primaryTextColor:'#e2e8f0',lineColor:'#3b82f6',secondaryColor:'#162d50',tertiaryColor:'#0d2137'},flowchart:{curve:'basis',useMaxWidth:true}});</script>
+</body>
+</html>
